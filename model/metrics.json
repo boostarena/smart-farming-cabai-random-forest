@@ -1,0 +1,60 @@
+{
+    "jumlah_data": 1204,
+    "jumlah_data_asli": 1203,
+    "jumlah_data_prediksi": 1,
+    "data_training": 963,
+    "data_testing": 241,
+    "akurasi": 0.991701244813278,
+    "precision": 0.9948453608247423,
+    "recall": 0.9795918367346939,
+    "f1_score": 0.9869926597582037,
+    "waktu_training": "02-12-2026 22:26:29",
+    "labels": [
+        "Perlu Disiram",
+        "Tidak Perlu"
+    ],
+    "confusion_matrix": [
+        [
+            47,
+            2
+        ],
+        [
+            0,
+            192
+        ]
+    ],
+    "classification_report": {
+        "Perlu Disiram": {
+            "precision": 1.0,
+            "recall": 0.9591836734693877,
+            "f1-score": 0.9791666666666666,
+            "support": 49.0
+        },
+        "Tidak Perlu": {
+            "precision": 0.9896907216494846,
+            "recall": 1.0,
+            "f1-score": 0.9948186528497409,
+            "support": 192.0
+        },
+        "accuracy": 0.991701244813278,
+        "macro avg": {
+            "precision": 0.9948453608247423,
+            "recall": 0.9795918367346939,
+            "f1-score": 0.9869926597582037,
+            "support": 241.0
+        },
+        "weighted avg": {
+            "precision": 0.9917867989904607,
+            "recall": 0.991701244813278,
+            "f1-score": 0.9916362988125184,
+            "support": 241.0
+        }
+    },
+    "feature_importance": {
+        "kelembapan_tanah": 0.33944211738402935,
+        "suhu": 0.11863894647532491,
+        "kelembapan_udara": 0.12385597628826893,
+        "intensitas_cahaya": 0.123550125288564,
+        "curah_hujan": 0.2945128345638129
+    }
+}

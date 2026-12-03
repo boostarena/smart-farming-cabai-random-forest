@@ -1,0 +1,88 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dataset Tanaman Cabai{% endblock %}
+
+{% block content %}
+
+<h2>Dataset Tanaman Cabai</h2>
+
+<p class="text-secondary">
+    Data yang digunakan untuk pelatihan Machine Learning.
+</p>
+
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        <div class="d-flex justify-content-between mb-3">
+
+            <h5>Data Training</h5>
+
+            <!-- INFORMASI JUMLAH DATA -->
+            <div class="text-end">
+
+                <span class="badge bg-success">
+                    {{ jumlah }} Data
+                </span>
+
+                <div class="text-secondary mt-1" style="font-size: 11px;">
+                    {{ jumlah + 1 }} Baris CSV (termasuk header)
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- DOWNLOAD DATASET -->
+        <a href="/download-dataset"
+           class="btn btn-success btn-sm mb-3">
+            Download Dataset CSV
+        </a>
+
+        <!-- TABEL DATASET -->
+        <div class="table-responsive">
+
+            <table class="table table-striped table-bordered">
+
+                <thead>
+                    <tr>
+                        <th>Kelembapan Tanah</th>
+                        <th>Suhu</th>
+                        <th>Kelembapan Udara</th>
+                        <th>Cahaya</th>
+                        <th>Curah Hujan</th>
+                        <th>Label</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in data %}
+
+                    <tr>
+                        <td>{{ item.kelembapan_tanah }}</td>
+                        <td>{{ item.suhu }}</td>
+                        <td>{{ item.kelembapan_udara }}</td>
+                        <td>{{ item.intensitas_cahaya }}</td>
+                        <td>{{ item.curah_hujan }}</td>
+                        <td>{{ item.label }}</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <small class="text-secondary">
+            Menampilkan maksimal 100 baris pertama.
+        </small>
+
+    </div>
+
+</div>
+
+{% endblock %}

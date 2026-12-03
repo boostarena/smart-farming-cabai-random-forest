@@ -1,0 +1,119 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard Smart Farming{% endblock %}
+
+{% block content %}
+
+<div class="p-4 mb-4 bg-success text-white rounded-4">
+
+    <h2>Dashboard Smart Farming 🌱</h2>
+
+    <p>
+        Sistem Klasifikasi Kebutuhan Penyiraman
+        Tanaman Cabai Menggunakan Random Forest
+    </p>
+
+    <a href="/predict" class="btn btn-light">
+        Mulai Prediksi
+    </a>
+
+</div>
+
+<div class="row g-3">
+
+    <div class="col-md-3">
+        <div class="card dashboard-card">
+            <div class="card-body">
+                <h6>Total Dataset</h6>
+                <h2>{{ total_dataset }}</h2>
+                <small>Data tanaman cabai</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card dashboard-card">
+            <div class="card-body">
+                <h6>Total Prediksi</h6>
+                <h2>{{ total_prediksi }}</h2>
+                <small>Jumlah klasifikasi</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card dashboard-card">
+            <div class="card-body">
+                <h6>Akurasi Model</h6>
+                <h2>
+                    {{ (metrics.akurasi * 100)|round(2) if metrics else 0 }}%
+                </h2>
+                <small>Data testing</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card dashboard-card">
+            <div class="card-body">
+                <h6>Algoritma</h6>
+                <h5 class="mt-2">Random Forest</h5>
+                <small>200 Decision Trees</small>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="card mt-4">
+
+    <div class="card-body">
+
+        <h5>Riwayat Prediksi Terbaru</h5>
+
+        <div class="table-responsive">
+
+            <table class="table table-striped">
+
+                <thead>
+                    <tr>
+                        <th>Waktu</th>
+                        <th>Kelembapan Tanah</th>
+                        <th>Suhu</th>
+                        <th>Hasil</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in history %}
+
+                    <tr>
+                        <td>{{ item.waktu }}</td>
+                        <td>{{ item.kelembapan_tanah }}%</td>
+                        <td>{{ item.suhu }}°C</td>
+                        <td>{{ item.hasil }}</td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="4" class="text-center">
+                            Belum ada data prediksi.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

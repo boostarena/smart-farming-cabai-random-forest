@@ -1,0 +1,157 @@
+
+{% extends "base.html" %}
+
+{% block title %}Riwayat Prediksi{% endblock %}
+
+{% block content %}
+
+<h2>Riwayat Prediksi</h2>
+
+<p class="text-secondary">
+    Seluruh hasil klasifikasi yang tersimpan.
+</p>
+
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        <form method="POST" action="/delete-selected-history"
+              onsubmit="return confirm('Yakin ingin menghapus riwayat yang dipilih?')">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+
+                <h5 class="mb-0">Data Riwayat</h5>
+
+                <button type="submit" class="btn btn-danger btn-sm"
+                        id="btnHapus" disabled>
+                    <i class="bi bi-trash"></i>
+                    Hapus yang Dipilih
+                </button>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-striped table-bordered">
+
+                    <thead>
+
+                        <tr>
+                            <th class="text-center">
+                                <input type="checkbox" id="pilihSemua"
+                                       title="Pilih semua riwayat">
+                            </th>
+                            <th>Waktu</th>
+                            <th>Kelembapan Tanah</th>
+                            <th>Suhu</th>
+                            <th>Kelembapan Udara</th>
+                            <th>Intensitas Cahaya</th>
+                            <th>Curah Hujan</th>
+                            <th>Hasil</th>
+                            <th>Keyakinan</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in data %}
+
+                        <tr>
+
+                            <td class="text-center">
+                                <input type="checkbox"
+                                       class="pilih-riwayat"
+                                       name="selected_rows"
+                                       value="{{ loop.index0 }}">
+                            </td>
+
+                            <td>{{ item.waktu }}</td>
+
+                            <td>{{ item.kelembapan_tanah }}</td>
+
+                            <td>{{ item.suhu }}</td>
+
+                            <td>{{ item.kelembapan_udara }}</td>
+
+                            <td>{{ item.intensitas_cahaya }}</td>
+
+                            <td>{{ item.curah_hujan }}</td>
+
+                            <td>{{ item.hasil }}</td>
+
+                            <td>{{ item.keyakinan }}%</td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+
+                            <td colspan="9" class="text-center">
+                                Belum ada riwayat prediksi.
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const pilihSemua = document.getElementById("pilihSemua");
+    const checkboxRiwayat = document.querySelectorAll(".pilih-riwayat");
+    const btnHapus = document.getElementById("btnHapus");
+
+    function perbaruiTombol() {
+
+        const jumlahDipilih = document.querySelectorAll(
+            ".pilih-riwayat:checked"
+        ).length;
+
+        btnHapus.disabled = jumlahDipilih === 0;
+
+        pilihSemua.checked =
+            checkboxRiwayat.length > 0 &&
+            jumlahDipilih === checkboxRiwayat.length;
+
+        pilihSemua.indeterminate =
+            jumlahDipilih > 0 &&
+            jumlahDipilih < checkboxRiwayat.length;
+    }
+
+    pilihSemua.addEventListener("change", function () {
+
+        checkboxRiwayat.forEach(function (checkbox) {
+            checkbox.checked = pilihSemua.checked;
+        });
+
+        perbaruiTombol();
+    });
+
+    checkboxRiwayat.forEach(function (checkbox) {
+
+        checkbox.addEventListener("change", perbaruiTombol);
+
+    });
+
+    perbaruiTombol();
+
+});
+
+</script>
+
+{% endblock %}

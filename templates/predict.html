@@ -1,0 +1,199 @@
+
+{% extends "base.html" %}
+
+{% block title %}Prediksi Penyiraman{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <h2 class="mb-2">Prediksi Kebutuhan Penyiraman 🌶️</h2>
+
+    <p class="text-secondary">
+        Masukkan kondisi lingkungan tanaman cabai untuk
+        mendapatkan hasil klasifikasi Random Forest.
+    </p>
+
+    <!-- FORM INPUT -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <h5 class="mb-3">Data Kondisi Tanaman</h5>
+
+            
+<form method="POST">
+    <div class="row g-3">
+
+        <!-- KELEMBAPAN TANAH -->
+        <div class="col-md-6">
+            <label class="form-label">
+                Kelembapan Tanah (%)
+            </label>
+            <input
+                type="number"
+                name="kelembapan_tanah"
+                class="form-control"
+                min="0"
+                max="100"
+                step="0.01"
+                value="{{ nilai.get('kelembapan_tanah', '') }}"
+                placeholder="Contoh: 25"
+                required
+            >
+        </div>
+
+        <!-- SUHU -->
+        <div class="col-md-6">
+            <label class="form-label">
+                Suhu (°C)
+            </label>
+            <input
+                type="number"
+                name="suhu"
+                class="form-control"
+                min="-5"
+                max="60"
+                step="0.01"
+                value="{{ nilai.get('suhu', '') }}"
+                placeholder="Contoh: 33"
+                required
+            >
+        </div>
+
+        <!-- KELEMBAPAN UDARA -->
+        <div class="col-md-6">
+            <label class="form-label">
+                Kelembapan Udara (%)
+            </label>
+            <input
+                type="number"
+                name="kelembapan_udara"
+                class="form-control"
+                min="0"
+                max="100"
+                step="0.01"
+                value="{{ nilai.get('kelembapan_udara', '') }}"
+                placeholder="Contoh: 50"
+                required
+            >
+        </div>
+
+        <!-- INTENSITAS CAHAYA -->
+        <div class="col-md-6">
+            <label class="form-label">
+                Intensitas Cahaya (Lux)
+            </label>
+            <input
+                type="number"
+                name="intensitas_cahaya"
+                class="form-control"
+                min="0"
+                max="200000"
+                step="0.01"
+                value="{{ nilai.get('intensitas_cahaya', '') }}"
+                placeholder="Contoh: 800"
+                required
+            >
+        </div>
+
+        <!-- CURAH HUJAN -->
+        <div class="col-md-6">
+            <label class="form-label">
+                Curah Hujan (mm)
+            </label>
+            <input
+                type="number"
+                name="curah_hujan"
+                class="form-control"
+                min="0"
+                max="500"
+                step="0.01"
+                value="{{ nilai.get('curah_hujan', '') }}"
+                placeholder="Contoh: 0"
+                required
+            >
+        </div>
+
+    </div>
+
+    <!-- TOMBOL PREDIKSI -->
+    <button
+        type="submit"
+        class="btn btn-success mt-4"
+    >
+        Proses Prediksi
+    </button>
+
+</form>
+
+        </div>
+    </div>
+
+    <!-- HASIL PREDIKSI -->
+    {% if hasil %}
+
+    <div class="card shadow-sm border-success mb-4">
+
+        <div class="card-body text-center">
+
+            <h4>Hasil Klasifikasi Random Forest</h4>
+
+            {% if hasil.prediksi == "Perlu Disiram" %}
+
+                <h2 class="text-success mt-3">
+                    💧 {{ hasil.prediksi }}
+                </h2>
+
+                <p>
+                    Kondisi berdasarkan model menunjukkan
+                    tanaman membutuhkan penyiraman.
+                </p>
+
+            {% else %}
+
+                <h2 class="text-primary mt-3">
+                    🌱 {{ hasil.prediksi }}
+                </h2>
+
+                <p>
+                    Kondisi berdasarkan model menunjukkan
+                    tanaman belum membutuhkan penyiraman.
+                </p>
+
+            {% endif %}
+
+            <hr>
+
+            <h5>
+                Keyakinan Model:
+                {{ hasil.keyakinan }}%
+            </h5>
+
+            <div class="progress mt-3"
+                 style="height: 20px;">
+
+                <div class="progress-bar bg-success"
+                     role="progressbar"
+                     style="width: {{ hasil.keyakinan }}%;"
+                     aria-valuenow="{{ hasil.keyakinan }}"
+                     aria-valuemin="0"
+                     aria-valuemax="100">
+                    {{ hasil.keyakinan }}%
+                </div>
+
+            </div>
+
+            <small class="text-secondary d-block mt-3">
+                Nilai keyakinan merupakan probabilitas prediksi
+                model, bukan jaminan keputusan penyiraman.
+            </small>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

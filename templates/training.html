@@ -1,0 +1,717 @@
+
+{% extends "base.html" %}
+
+{% block title %}Training Random Forest{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+    <div>
+        <h2>Training & Evaluasi Model</h2>
+        <p class="text-secondary mb-0">
+            Analisis performa algoritma Random Forest untuk klasifikasi kebutuhan penyiraman cabai.
+        </p>
+    </div>
+
+    <span class="badge bg-success p-2">
+        RANDOM FOREST
+    </span>
+</div>
+
+
+<!-- STATUS TRAINING -->
+{% if status_training == "berhasil" %}
+
+<div class="alert alert-success shadow-sm mb-4">
+
+    <h5 class="mb-2">
+        <i class="bi bi-check-circle-fill"></i>
+        Training Random Forest Berhasil!
+    </h5>
+
+    <p class="mb-1">
+        Model berhasil dilatih ulang dan hasil evaluasi terbaru
+        sudah disimpan.
+    </p>
+
+    {% if metrics.waktu_training %}
+    <small>
+        Waktu Training:
+        <strong>{{ metrics.waktu_training }}</strong>
+    </small>
+    {% endif %}
+
+</div>
+
+{% elif status_training == "gagal" %}
+
+<div class="alert alert-danger shadow-sm mb-4">
+
+    <h5>
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        Training Gagal!
+    </h5>
+
+    <p class="mb-0">
+        Periksa pesan kesalahan dan terminal VS Code.
+    </p>
+
+</div>
+
+{% endif %}
+
+
+<!-- INFORMASI TRAINING TERAKHIR -->
+{% if metrics and metrics.waktu_training %}
+
+<div class="card shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <div class="d-flex align-items-center gap-3">
+
+            <i class="bi bi-clock-history fs-2 text-success"></i>
+
+            <div>
+
+                <p class="text-secondary mb-1">
+                    Training Terakhir
+                </p>
+
+                <h5 class="mb-0">
+                    {{ metrics.waktu_training }}
+                </h5>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+
+<!-- KONFIGURASI MODEL -->
+<div class="card shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <h5 class="mb-3">
+            <i class="bi bi-cpu"></i>
+            Konfigurasi Model
+        </h5>
+
+        <div class="row g-3">
+
+            <div class="col-md-3">
+                <p class="text-secondary mb-1">Algoritma</p>
+                <h6>Random Forest Classifier</h6>
+            </div>
+
+            <div class="col-md-3">
+                <p class="text-secondary mb-1">Jumlah Pohon</p>
+                <h6>200 Estimators</h6>
+            </div>
+
+            <div class="col-md-3">
+                <p class="text-secondary mb-1">Data Training</p>
+                <h6>80%</h6>
+            </div>
+
+            <div class="col-md-3">
+                <p class="text-secondary mb-1">Data Testing</p>
+                <h6>20%</h6>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <form method="POST"
+              onsubmit="return confirm('Apakah kamu yakin ingin melakukan training ulang model?');">
+
+            <button type="submit" class="btn btn-success">
+                <i class="bi bi-arrow-repeat"></i>
+                Training Ulang Model
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+{% if metrics and metrics.akurasi is defined %}
+
+
+<!-- JUMLAH DATA TERKINI -->
+<div class="row g-3 mb-4">
+
+    <!-- TOTAL DATASET -->
+    <div class="col-md-4">
+        <div class="card dashboard-card shadow-sm">
+            <div class="card-body">
+
+                <p class="text-secondary mb-1">
+                    Total Dataset
+                </p>
+
+                <h3>{{ jumlah_data.jumlah }}</h3>
+
+                <small class="text-secondary">
+                    {{ jumlah_data.jumlah_training }} data training asli
+                    dan {{ jumlah_data.jumlah_prediksi }} data prediksi
+                </small>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- DATA TRAINING -->
+    <div class="col-md-4">
+        <div class="card dashboard-card shadow-sm">
+            <div class="card-body">
+
+                <p class="text-secondary mb-1">
+                    Data Training
+                </p>
+
+                <h3>{{ jumlah_data.data_training }}</h3>
+
+                <small class="text-secondary">
+                    80% dari dataset terbaru
+                </small>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- DATA TESTING -->
+    <div class="col-md-4">
+        <div class="card dashboard-card shadow-sm">
+            <div class="card-body">
+
+                <p class="text-secondary mb-1">
+                    Data Testing
+                </p>
+
+                <h3>{{ jumlah_data.data_testing }}</h3>
+
+                <small class="text-secondary">
+                    20% dari dataset terbaru
+                </small>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- INFORMASI DATASET -->
+<div class="alert alert-info mb-4">
+
+    <small>
+        Jumlah dataset dan pembagian data di atas mengikuti
+        kondisi dataset saat ini. Hasil evaluasi model di bawah
+        merupakan hasil training terakhir.
+    </small>
+
+</div>
+
+
+<!-- HASIL EVALUASI -->
+<h5 class="mb-3">
+    Hasil Evaluasi Model
+</h5>
+
+<div class="row g-3 mb-4">
+
+    <div class="col-md-3">
+
+        <div class="card dashboard-card shadow-sm">
+
+            <div class="card-body">
+
+                <p class="text-secondary mb-1">
+                    Accuracy
+                </p>
+
+                <h3 class="text-success">
+                    {{ (metrics.akurasi * 100)|round(2) }}%
+                </h3>
+
+                <small class="text-secondary">
+                    Ketepatan keseluruhan
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-3">
+
+        <div class="card dashboard-card shadow-sm">
+
+            <div class="card-body">
+
+                <p class="text-secondary mb-1">
+                    Precision
+                </p>
+
+                <h3 class="text-success">
+                    {{ (metrics.precision * 100)|round(2) }}%
+                </h3>
+
+                <small class="text-secondary">
+                    Macro Average
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-3">
+
+        <div class="card dashboard-card shadow-sm">
+
+            <div class="card-body">
+
+                <p class="text-secondary mb-1">
+                    Recall
+                </p>
+
+                <h3 class="text-success">
+                    {{ (metrics.recall * 100)|round(2) }}%
+                </h3>
+
+                <small class="text-secondary">
+                    Macro Average
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-3">
+
+        <div class="card dashboard-card shadow-sm">
+
+            <div class="card-body">
+
+                <p class="text-secondary mb-1">
+                    F1-Score
+                </p>
+
+                <h3 class="text-success">
+                    {{ (metrics.f1_score * 100)|round(2) }}%
+                </h3>
+
+                <small class="text-secondary">
+                    Macro Average
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- CONFUSION MATRIX -->
+<div class="card shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <h5 class="mb-3">
+            Confusion Matrix
+        </h5>
+
+        <p class="text-secondary">
+            Matriks untuk melihat perbandingan hasil prediksi dengan kelas sebenarnya.
+        </p>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-striped text-center">
+
+                <thead class="table-success">
+
+                    <tr>
+
+                        <th>Aktual / Prediksi</th>
+
+                        {% for label in metrics.labels %}
+                        <th>{{ label }}</th>
+                        {% endfor %}
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for baris in metrics.confusion_matrix %}
+
+                    <tr>
+
+                        <th class="table-success">
+                            {{ metrics.labels[loop.index0] }}
+                        </th>
+
+                        {% for nilai in baris %}
+
+                        <td class="fw-bold">
+                            {{ nilai }}
+                        </td>
+
+                        {% endfor %}
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <small class="text-secondary">
+            Baris menunjukkan kelas aktual, sedangkan kolom menunjukkan hasil prediksi model.
+        </small>
+
+    </div>
+
+</div>
+
+
+<!-- CLASSIFICATION REPORT -->
+<div class="card shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <h5 class="mb-3">
+            Classification Report
+        </h5>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-striped text-center">
+
+                <thead class="table-success">
+
+                    <tr>
+                        <th>Kelas</th>
+                        <th>Precision</th>
+                        <th>Recall</th>
+                        <th>F1-Score</th>
+                        <th>Support</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for label in metrics.labels %}
+
+                    {% set laporan = metrics.classification_report[label] %}
+
+                    <tr>
+
+                        <th>{{ label }}</th>
+
+                        <td>
+                            {{ (laporan.precision * 100)|round(2) }}%
+                        </td>
+
+                        <td>
+                            {{ (laporan.recall * 100)|round(2) }}%
+                        </td>
+
+                        <td>
+                            {{ (laporan["f1-score"] * 100)|round(2) }}%
+                        </td>
+
+                        <td>
+                            {{ laporan.support|int }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- FEATURE IMPORTANCE -->
+
+<!-- FEATURE IMPORTANCE INTERAKTIF -->
+<div class="card shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <h5 class="mb-2">
+            <i class="bi bi-bar-chart-fill"></i>
+            Feature Importance
+        </h5>
+
+        <p class="text-secondary">
+            Tingkat kontribusi setiap fitur terhadap keputusan klasifikasi model Random Forest.
+        </p>
+
+        <!-- TOMBOL FILTER -->
+        <div class="d-flex flex-wrap gap-2 mb-4">
+
+            <button type="button"
+                    class="btn btn-success btn-sm filter-btn active"
+                    data-filter="semua">
+                Semua
+            </button>
+
+            <button type="button"
+                    class="btn btn-outline-secondary btn-sm filter-btn"
+                    data-filter="sangat-rendah">
+                Sangat Rendah
+            </button>
+
+            <button type="button"
+                    class="btn btn-outline-secondary btn-sm filter-btn"
+                    data-filter="rendah">
+                Rendah
+            </button>
+
+            <button type="button"
+                    class="btn btn-outline-secondary btn-sm filter-btn"
+                    data-filter="sedang">
+                Sedang
+            </button>
+
+            <button type="button"
+                    class="btn btn-outline-secondary btn-sm filter-btn"
+                    data-filter="tinggi">
+                Tinggi
+            </button>
+
+            <button type="button"
+                    class="btn btn-outline-secondary btn-sm filter-btn"
+                    data-filter="sangat-tinggi">
+                Sangat Tinggi
+            </button>
+
+            <button type="button"
+                    class="btn btn-outline-secondary btn-sm filter-btn"
+                    data-filter="paling-tinggi">
+                Paling Tinggi
+            </button>
+
+        </div>
+
+        <!-- KETERANGAN KATEGORI -->
+        <div class="alert alert-info">
+            <small>
+                Kategori ditentukan berdasarkan rentang persentase
+                Feature Importance untuk memudahkan pembacaan grafik.
+                Kategori ini bukan keluaran bawaan algoritma Random Forest.
+            </small>
+        </div>
+
+        <!-- GRAFIK FEATURE IMPORTANCE -->
+        <div id="featureChart">
+
+            {% for nama, nilai in metrics.feature_importance.items() %}
+
+            {% set persen = nilai * 100 %}
+
+            {% if persen < 10 %}
+                {% set kategori = "sangat-rendah" %}
+                {% set nama_kategori = "Sangat Rendah" %}
+            {% elif persen < 15 %}
+                {% set kategori = "rendah" %}
+                {% set nama_kategori = "Rendah" %}
+            {% elif persen < 20 %}
+                {% set kategori = "sedang" %}
+                {% set nama_kategori = "Sedang" %}
+            {% elif persen < 25 %}
+                {% set kategori = "tinggi" %}
+                {% set nama_kategori = "Tinggi" %}
+            {% elif persen < 30 %}
+                {% set kategori = "sangat-tinggi" %}
+                {% set nama_kategori = "Sangat Tinggi" %}
+            {% else %}
+                {% set kategori = "paling-tinggi" %}
+                {% set nama_kategori = "Paling Tinggi" %}
+            {% endif %}
+
+            <div class="feature-item mb-4"
+                 data-category="{{ kategori }}">
+
+                <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap">
+
+                    <strong>
+                        {{ nama.replace("_", " ")|title }}
+                    </strong>
+
+                    <div class="d-flex align-items-center gap-2">
+
+                        <span class="badge bg-secondary">
+                            {{ nama_kategori }}
+                        </span>
+
+                        <strong>
+                            {{ "%.2f"|format(persen) }}%
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="progress"
+                     style="height: 16px;">
+
+                    <div class="progress-bar bg-success"
+                         role="progressbar"
+                         style="width: {{ persen }}%;"
+                         aria-valuenow="{{ persen }}"
+                         aria-valuemin="0"
+                         aria-valuemax="100">
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+            <div id="emptyFeature"
+                 class="alert alert-warning d-none">
+                Tidak ada fitur pada kategori ini.
+            </div>
+
+        </div>
+
+        <hr>
+
+        <small class="text-secondary">
+            Grafik menampilkan kontribusi relatif setiap fitur
+            berdasarkan hasil pelatihan Random Forest terbaru.
+        </small>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT FILTER FEATURE IMPORTANCE -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const tombol = document.querySelectorAll(".filter-btn");
+    const fitur = document.querySelectorAll(
+        "#featureChart .feature-item"
+    );
+    const pesanKosong = document.getElementById("emptyFeature");
+
+    tombol.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const filter = this.dataset.filter;
+            let jumlahCocok = 0;
+
+            // Mengatur tombol aktif
+            tombol.forEach(function (btn) {
+                btn.classList.remove("btn-success", "active");
+                btn.classList.add("btn-outline-secondary");
+            });
+
+            this.classList.remove("btn-outline-secondary");
+            this.classList.add("btn-success", "active");
+
+            // Grafik selalu ditampilkan
+            fitur.forEach(function (item) {
+
+                const kategori = item.dataset.category;
+
+                if (filter === "semua" || filter === kategori) {
+
+                    item.style.opacity = "1";
+                    item.style.transform = "scale(1)";
+                    jumlahCocok++;
+
+                } else {
+
+                    // Grafik tetap terlihat, tetapi dibuat transparan
+                    item.style.opacity = "0.25";
+                    item.style.transform = "scale(0.99)";
+
+                }
+
+            });
+
+            // Informasi jika kategori tidak memiliki fitur
+            if (jumlahCocok === 0 && filter !== "semua") {
+
+                pesanKosong.classList.remove("d-none");
+
+                pesanKosong.innerHTML =
+                    "Belum ada fitur dengan kategori ini. " +
+                    "Grafik tetap ditampilkan sebagai pembanding.";
+
+            } else {
+
+                pesanKosong.classList.add("d-none");
+
+            }
+
+        });
+
+    });
+
+});
+</script>
+
+
+{% else %}
+
+<div class="alert alert-warning">
+    <h5>Model Belum Memiliki Hasil Evaluasi</h5>
+    <p class="mb-0">
+        Silakan klik tombol Training Ulang Model untuk melatih
+        dan mengevaluasi algoritma Random Forest.
+    </p>
+</div>
+
+{% endif %}
+
+<!-- CATATAN -->
+<div class="alert alert-info mt-4">
+    <strong>Catatan:</strong>
+    Hasil evaluasi ini diperoleh dari dataset simulasi.
+    Nilai performa model belum dapat dijadikan bukti akurasi
+    pada kondisi kebun cabai nyata. Pengujian menggunakan
+    data lapangan tetap diperlukan.
+</div>
+
+{% endblock %}
